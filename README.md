@@ -11,7 +11,17 @@
 
 <strong>Python · ML systems · Data engineering · Open source</strong>
 
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3000&pause=1800&color=22D3EE&center=true&vCenter=true&width=640&lines=I+read+other+people%27s+code+until+I+find+the+bug;130%2B+merged+PRs+across+open-source+Python+projects;ML+pipelines+%C2%B7+pricing+%26+forecasting+%C2%B7+data+backends" alt="typing tagline" />
+
 </div>
+
+---
+
+## `about()`
+
+I build data-heavy Python systems, from pricing models and forecasting pipelines to streaming backends, and I fix the bugs I find in the libraries underneath them.
+
+**What sets me apart:** I don't stop at the report. I reproduce the failure, trace it to the root cause, write the test that fails without the fix, and send it upstream. That's 130+ merged PRs across projects like fsspec, sqlfluff, PettingZoo and POT.
 
 ---
 
