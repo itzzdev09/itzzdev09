@@ -30,6 +30,7 @@ MERGED = [
     ("mvt-project/mvt", "Hardened Amnesty's forensic parsers against truncated and malformed device logs."),
     ("data-privacy-stack/presidio", "Allowed huggingface_hub 2 in the analyzer's transformers extra."),
     ("sqlfluff/sqlfluff", "Oracle, Postgres 15-18 and Snowflake dialect support, plus an LT05 lint fix."),
+    ("litestar-org/litestar", "Redis pub/sub channels now shut down with aclose() instead of the deprecated reset()."),
     ("fsspec/filesystem_spec", "The filesystem layer under pandas, Dask and xarray: ZIP, TAR, memory and HTTP fixes."),
 ]
 
