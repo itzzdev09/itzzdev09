@@ -7,6 +7,10 @@
 <a href="https://github.com/pulls?q=is%3Apr+author%3Aitzzdev09+is%3Amerged+-user%3Aitzzdev09">Every merged PR</a>
 </p>
 
+### By the numbers
+
+<a href="https://github.com/pulls?q=is%3Apr+author%3Aitzzdev09+is%3Amerged+-user%3Aitzzdev09"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="Contribution totals"></picture></a>
+
 ### Merged upstream
 
 Bugs I hit in libraries I use, traced to the root cause, fixed with a regression test, and merged by the maintainers. Each card opens the PRs.

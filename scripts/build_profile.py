@@ -34,6 +34,9 @@ MERGED = [
     ("fsspec/filesystem_spec", "The filesystem layer under pandas, Dask and xarray: ZIP, TAR, memory and HTTP fixes."),
 ]
 
+# Repos where my commits were merged through a maintainer's PR: repo -> PR number.
+CO_AUTHORED = {"usestrix/strix": 1203}
+
 # Own projects featured as cards: (repo, language, summary, badge).
 BUILT = [
     ("whichagent", "Python", "Replays your git history to show which coding agent actually fixes your repo.", "NEW"),
@@ -139,6 +142,20 @@ def built_card(name: str, lang: str, summary: str, badge: str, stars: int, t: di
     return frame(440, 152, t, body, f"{name}: {summary}")
 
 
+def stats_card(tiles: list[tuple[str, str, str]], t: dict) -> str:
+    w, h, n = 1100, 170, len(tiles)
+    cw = (w - 12) / n
+    body = "".join(
+        (f'<line x1="{6 + i * cw:.0f}" y1="34" x2="{6 + i * cw:.0f}" y2="{h - 34}" stroke="{t["border"]}"/>' if i else "")
+        + f'<g class="a" style="animation-delay:{i * .12}s">'
+        f'<text x="{6 + (i + .5) * cw:.0f}" y="86" font-size="46" font-weight="700" text-anchor="middle" fill="{c}">{escape(v)}</text>'
+        f'<text x="{6 + (i + .5) * cw:.0f}" y="118" font-size="16" text-anchor="middle" fill="{t["fg"]}">{escape(a)}</text>'
+        f'<text x="{6 + (i + .5) * cw:.0f}" y="140" font-size="14" text-anchor="middle" fill="{t["muted"]}">{escape(b)}</text></g>'
+        for i, (v, a, b) in enumerate(tiles)
+        for c in [t["star"] if v.startswith("★") else t["fg"]])
+    return frame(w, h, t, body, ". ".join(f"{v} {a} {b}" for v, a, b in tiles))
+
+
 def hero(total: int, repos: int, combined: int, graph: list[tuple[str, int]], t: dict) -> str:
     w, h = 1100, 480
     stats = [(str(total), "PRs merged", "upstream"), (str(repos), "projects with", "1k+ stars"),
@@ -183,7 +200,14 @@ def hero(total: int, repos: int, combined: int, graph: list[tuple[str, int]], t:
 
 def main() -> None:
     counts = merged_prs()
-    info = {r: gh(f"repos/{r}") for r in {*counts, *(r for r, _ in MERGED)}}
+    info = {r: gh(f"repos/{r}") for r in {*counts, *CO_AUTHORED, *(r for r, _ in MERGED)}}
+    every = {*counts, *CO_AUTHORED}
+    tiles = [
+        ("★ " + short(sum(info[r]["stargazers_count"] for r in every)), "total stars", "of every repo my code is merged into"),
+        (str(len(every)), "projects", "authored or co-authored merges"),
+        (str(sum(counts.values())), "PRs merged", "authored, any repo size"),
+        (str(len(CO_AUTHORED)), "co-authored", "merged via a maintainer's PR"),
+    ]
     big = {r: c for r, c in counts.items() if info[r]["stargazers_count"] >= 1000}
     total, combined = sum(big.values()), sum(info[r]["stargazers_count"] for r in big)
     top = sorted(big, key=lambda r: -info[r]["stargazers_count"])[:7]
@@ -194,6 +218,7 @@ def main() -> None:
     own = {name: gh(f"repos/{USER}/{name}")["stargazers_count"] for name, *_ in BUILT}
 
     for mode, t in THEMES.items():
+        (ASSETS / f"stats-{mode}.svg").write_text(stats_card(tiles, t), encoding="utf-8")
         (ASSETS / f"hero-{mode}.svg").write_text(
             hero(total, len(big), combined, [(r, info[r]["stargazers_count"]) for r in top], t), encoding="utf-8")
         for repo, summary in MERGED:
