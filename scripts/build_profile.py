@@ -9,6 +9,7 @@ import base64
 import json
 import subprocess
 import textwrap
+import time
 import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -57,17 +58,25 @@ THEMES = {
 
 
 def gh(path: str):
-    return json.loads(subprocess.run(["gh", "api", path], check=True, capture_output=True).stdout)
+    for wait in (30, 60, 120, 240, 0):  # back off on GitHub's secondary rate limit
+        r = subprocess.run(["gh", "api", path], capture_output=True)
+        if r.returncode == 0:
+            return json.loads(r.stdout)
+        if wait:
+            time.sleep(wait)
+    raise RuntimeError(f"gh api {path} failed: {r.stdout[:300]!r}")
 
 
 def short(n: int) -> str:
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.2f}M"
     return f"{n / 1000:.1f}k".replace(".0k", "k") if n >= 1000 else str(n)
 
 
-def merged_prs() -> dict[str, int]:
+def merged_prs(state: str = "+is:merged") -> dict[str, int]:
     counts: dict[str, int] = {}
     for page in range(1, 11):
-        items = gh(f"search/issues?q=author:{USER}+type:pr+is:merged+-user:{USER}&per_page=100&page={page}")["items"]
+        items = gh(f"search/issues?q=author:{USER}+type:pr{state}+-user:{USER}&per_page=100&page={page}")["items"]
         for it in items:
             repo = it["repository_url"].split("/repos/")[1]
             counts[repo] = counts.get(repo, 0) + 1
@@ -200,13 +209,14 @@ def hero(total: int, repos: int, combined: int, graph: list[tuple[str, int]], t:
 
 def main() -> None:
     counts = merged_prs()
-    info = {r: gh(f"repos/{r}") for r in {*counts, *CO_AUTHORED, *(r for r, _ in MERGED)}}
-    every = {*counts, *CO_AUTHORED}
+    opened = merged_prs(state="")  # every PR I opened, merged or not
+    info = {r: gh(f"repos/{r}") for r in {*opened, *counts, *CO_AUTHORED, *(r for r, _ in MERGED)}}
+    every = {*opened, *CO_AUTHORED}
     tiles = [
-        ("★ " + short(sum(info[r]["stargazers_count"] for r in every)), "total stars", "of every repo my code is merged into"),
-        (str(len(every)), "projects", "authored or co-authored merges"),
+        ("★ " + short(sum(info[r]["stargazers_count"] for r in every)), "total stars", "of every repo I've sent a PR to"),
+        (str(len(every)), "projects", "contributed to, incl. co-authored"),
+        (str(sum(opened.values())), "PRs opened", "merged, open or closed"),
         (str(sum(counts.values())), "PRs merged", "authored, any repo size"),
-        (str(len(CO_AUTHORED)), "co-authored", "merged via a maintainer's PR"),
     ]
     big = {r: c for r, c in counts.items() if info[r]["stargazers_count"] >= 1000}
     total, combined = sum(big.values()), sum(info[r]["stargazers_count"] for r in big)
