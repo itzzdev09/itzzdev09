@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 import subprocess
 import textwrap
 import time
@@ -238,6 +239,10 @@ def main() -> None:
             (ASSETS / "built" / f"{name}-{mode}.svg").write_text(
                 built_card(name, lang, summary, badge, own[name], t), encoding="utf-8")
 
+    readme = ASSETS.parent / "README.md"
+    readme.write_text(re.sub(r"\d+ PRs merged into \d+ open-source projects",
+                             f"{total} PRs merged into {len(big)} open-source projects",
+                             readme.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
     print(f"{total} PRs into {len(big)} repos with 1k+ stars ({short(combined)} combined)")
     print("Also merged into:", ", ".join(sorted(set(big) - {r for r, _ in MERGED}, key=lambda r: -info[r]["stargazers_count"])))
 
