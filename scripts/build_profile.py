@@ -20,12 +20,15 @@ MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace"
 
 # Upstream repos featured as cards: (repo, what the work was).
 MERGED = [
+    ("usestrix/strix", "Hardened scan report exports against CSV formula injection."),
     ("mvanhorn/last30days-skill", "Reddit comment enrichment dropped results; now unpacks all three."),
     ("medusajs/medusa", "Builds no longer abort when the lint step reports problems."),
     ("topoteretes/cognee", "MCP server accepts X-Api-Key auth in API mode."),
     ("mlflow/mlflow", "Unblocked cachetools 8 in MLflow's package requirements."),
     ("spotify/luigi", "Opened Luigi to python-dateutil 3 and 4."),
+    ("zhouxiaoka/autoclip", "Fixed SRT timestamp rounding and a redundant video download in subtitle retries."),
     ("mvt-project/mvt", "Hardened Amnesty's forensic parsers against truncated and malformed device logs."),
+    ("data-privacy-stack/presidio", "Allowed huggingface_hub 2 in the analyzer's transformers extra."),
     ("sqlfluff/sqlfluff", "Oracle, Postgres 15-18 and Snowflake dialect support, plus an LT05 lint fix."),
     ("fsspec/filesystem_spec", "The filesystem layer under pandas, Dask and xarray: ZIP, TAR, memory and HTTP fixes."),
 ]
@@ -100,7 +103,8 @@ STAR = '<text x="{x}" y="{y}" font-size="15" fill="{c}">★</text>'
 
 def merged_card(repo: str, summary: str, stars: int, n: int, img: str, t: dict) -> str:
     owner, name = repo.split("/")
-    prs = f"{n} PRs merged" if n > 1 else "1 PR merged"
+    # Work merged through a maintainer's PR (co-authored commits) has n == 0.
+    prs = f"{n} PRs merged" if n > 1 else "1 PR merged" if n else "co-authored, merged"
     body = (
         f'<defs><clipPath id="c"><circle cx="48" cy="46" r="22"/></clipPath></defs>'
         f'<circle cx="48" cy="46" r="23" fill="{t["border"]}"/>'
@@ -178,7 +182,7 @@ def hero(total: int, repos: int, combined: int, graph: list[tuple[str, int]], t:
 
 def main() -> None:
     counts = merged_prs()
-    info = {r: gh(f"repos/{r}") for r in counts}
+    info = {r: gh(f"repos/{r}") for r in {*counts, *(r for r, _ in MERGED)}}
     big = {r: c for r, c in counts.items() if info[r]["stargazers_count"] >= 1000}
     total, combined = sum(big.values()), sum(info[r]["stargazers_count"] for r in big)
     top = sorted(big, key=lambda r: -info[r]["stargazers_count"])[:7]
@@ -192,7 +196,7 @@ def main() -> None:
         (ASSETS / f"hero-{mode}.svg").write_text(
             hero(total, len(big), combined, [(r, info[r]["stargazers_count"]) for r in top], t), encoding="utf-8")
         for repo, summary in MERGED:
-            svg = merged_card(repo, summary, info[repo]["stargazers_count"], counts[repo], avatars[repo], t)
+            svg = merged_card(repo, summary, info[repo]["stargazers_count"], counts.get(repo, 0), avatars[repo], t)
             (ASSETS / "merged" / f"{repo.replace('/', '__')}-{mode}.svg").write_text(svg, encoding="utf-8")
         for name, lang, summary, badge in BUILT:
             (ASSETS / "built" / f"{name}-{mode}.svg").write_text(
