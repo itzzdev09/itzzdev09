@@ -33,4 +33,6 @@ Bugs I hit in libraries I use, traced to the root cause, fixed with a regression
 <a href="https://github.com/itzzdev09/PrepArsenal"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/built/PrepArsenal-dark.svg"><img src="assets/built/PrepArsenal-light.svg" width="49%" alt="PrepArsenal"></picture></a><a href="https://github.com/itzzdev09/XAI-PyTorch-IDS"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/built/XAI-PyTorch-IDS-dark.svg"><img src="assets/built/XAI-PyTorch-IDS-light.svg" width="49%" alt="XAI-PyTorch-IDS"></picture></a>
 </p>
 
+<p align="center"><a href="https://pypi.org/project/whichagent/"><img src="https://img.shields.io/pypi/v/whichagent?label=pip%20install%20whichagent&color=3572A5" alt="pip install whichagent"></a></p>
+
 <sub>Everything else I've built is under <a href="https://github.com/itzzdev09?tab=repositories&type=source">Repositories → Sources</a>. The other repos on this profile are forks I use to send fixes upstream.</sub>
