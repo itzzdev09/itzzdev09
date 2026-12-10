@@ -1,4 +1,4 @@
-<a href="https://github.com/pulls?q=is%3Apr+author%3Aitzzdev09+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Devraj Pal. I fix the Python libraries other people depend on, and build ML systems on top of them. 105 PRs merged into 47 open-source projects with 1k+ stars."></picture></a>
+<a href="https://github.com/pulls?q=is%3Apr+author%3Aitzzdev09+is%3Amerged"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Devraj Pal. I fix the Python libraries other people depend on, and build ML systems on top of them. 109 PRs merged into 50 open-source projects with 1k+ stars."></picture></a>
 
 <p align="center">
 <a href="https://linkedin.com/in/devraj-pal">LinkedIn</a> &nbsp;·&nbsp;
