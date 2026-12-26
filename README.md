@@ -71,7 +71,7 @@ Earlier work: [PrismPrice](https://github.com/itzzdev09/PrismPrice) for pricing 
 
 ## Reviewing
 
-I have reviewed [<!--n:reviewed-->525<!--/n--> pull requests](https://github.com/pulls?q=is%3Apr+reviewed-by%3Aitzzdev09+-author%3Aitzzdev09) by other people. I run the change, then try to break it.
+I have reviewed [<!--n:reviewed-->524<!--/n--> pull requests](https://github.com/pulls?q=is%3Apr+reviewed-by%3Aitzzdev09+-author%3Aitzzdev09) by other people. I run the change, then try to break it.
 
 - In [Pygments](https://github.com/pygments/pygments/pull/3625), a new pattern took 19 seconds on 26 short comments. Before the change it took under a millisecond.
 - In [pySMT](https://github.com/pysmt/pysmt/pull/921), a stricter parser also refused scripts that were valid.
