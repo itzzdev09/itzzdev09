@@ -1,0 +1,12 @@
+return os.path.commonpath([abs_directory, abs_target]) == abs_directory   except ValueError: return False
+tar.add(payload, arcname="../out-evil/payload.txt")   with self.assertRaises(RuntimeError): extractor.safe_extract(tar_path)
+def compute_arrow_table_hash(table: pa.Table) -> str:   table = table.replace_schema_metadata(None)   digest = hashlib.md5()
+src = self._strip_protocol(path1).rstrip("/")   dst = self._strip_protocol(path2).rstrip("/")   same = src == dst
+if dst.startswith(src + "/"): raise ValueError(f"Cannot move {path1!r} into itself, to {path2!r}")
+m.pipe("/mvsame/f", b"data")   m.mv("/mvsame/f", "memory:///mvsame/f")   assert m.cat("/mvsame/f") == b"data"
+scale = 1000 if data.dtype == "m8[ms]" else 1000000   out = np.where(raw == nat, nat, raw * scale).astype('int64')
+raw = data.values.view("int64")   return np.where(raw == nat, nat, raw * 1000)   assert out["d"].tolist() == df["d"].tolist()
+magnitude = ~self if self < 0 else self   int(self).to_bytes((magnitude.bit_length() + 8) // 8, "big", signed=True)
+integer_endec(128, "0080")   integer_endec(-129, "FF7F")   integer_endec(2147483647, "7FFFFFFF")   integer_endec(-2147483648, "80000000")
+class RMSPEMetric(LudwigMetric):   errors = squared_percentage_errors(target, preds)   self.total += errors.numel()
+self.add_state("sum_squared_percentage_errors", default=torch.tensor(0.0), dist_reduce_fx="sum")
