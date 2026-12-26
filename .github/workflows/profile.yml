@@ -1,8 +1,8 @@
-name: Refresh profile stats
+name: Refresh profile numbers
 
 on:
   schedule:
-    - cron: "17 */6 * * *"  # every 6 hours
+    - cron: "17 3 * * *"  # once a day
   workflow_dispatch:
 
 permissions:
@@ -22,19 +22,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Rebuild cards
+      - name: Update the numbers in the README
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/build_profile.py
+        run: python scripts/update_counts.py
 
       - name: Commit if changed
         run: |
-          git add README.md assets
+          git add README.md
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh profile stats"
+          git commit -m "chore: refresh profile numbers"
           git push
