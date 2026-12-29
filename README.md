@@ -2,7 +2,7 @@
 
 Some bugs crash the program, so people notice them. I look for the other kind: everything seems to work, and the answer is wrong.
 
-I fix them in free software that other programs are built on. **<!--n:merged-->181<!--/n--> of my fixes are now part of <!--n:projects-->74<!--/n--> popular projects**, including ones from Microsoft and Spotify. The code inside my name comes from those fixes.
+I fix them in free software that other programs are built on. **<!--n:merged-->196<!--/n--> of my fixes are now part of <!--n:projects-->75<!--/n--> popular projects**, including ones from Microsoft and Spotify. The code inside my name comes from those fixes.
 
 [Email](mailto:connectingwithdev@gmail.com) · [LinkedIn](https://linkedin.com/in/devraj-pal) · [All my accepted fixes](https://github.com/search?q=is%3Apr+author%3Aitzzdev09+is%3Amerged+-user%3Aitzzdev09&type=pullrequests)
 
@@ -80,7 +80,7 @@ Earlier work: [PrismPrice](https://github.com/itzzdev09/PrismPrice) for setting 
 
 ## Checking other people's code
 
-I have reviewed [<!--n:reviewed-->572<!--/n--> code changes](https://github.com/search?q=is%3Apr+reviewed-by%3Aitzzdev09+-author%3Aitzzdev09&type=pullrequests) by other people. I run the change, then try to break it.
+I have reviewed [<!--n:reviewed-->604<!--/n--> code changes](https://github.com/search?q=is%3Apr+reviewed-by%3Aitzzdev09+-author%3Aitzzdev09&type=pullrequests) by other people. I run the change, then try to break it.
 
 - One change took 19 seconds to read 26 short comments. Before, it took less than a thousandth of a second. ([Pygments](https://github.com/pygments/pygments/pull/3625))
 - One made a program stricter, and it began to refuse files that were fine. ([pySMT](https://github.com/pysmt/pysmt/pull/921))
