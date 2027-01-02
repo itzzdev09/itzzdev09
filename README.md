@@ -2,7 +2,7 @@
 
 Some bugs crash the program, so people notice them. I look for the other kind: everything seems to work, and the answer is wrong.
 
-I fix them in free software that other programs are built on. **<!--n:merged-->203<!--/n--> of my fixes are now part of <!--n:projects-->77<!--/n--> popular projects**, including ones from Microsoft and Spotify. The code inside my name comes from those fixes.
+I fix them in free software that other programs are built on. **<!--n:merged-->226<!--/n--> of my fixes are now part of <!--n:projects-->77<!--/n--> popular projects**, including ones from Microsoft and Spotify. The code inside my name comes from those fixes.
 
 [Email](mailto:connectingwithdev@gmail.com) · [LinkedIn](https://linkedin.com/in/devraj-pal) · [All my accepted fixes](https://github.com/search?q=is%3Apr+author%3Aitzzdev09+is%3Amerged+-user%3Aitzzdev09&type=pullrequests)
 
